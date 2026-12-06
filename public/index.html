@@ -1,0 +1,2117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141110">
+<meta name="color-scheme" content="dark">
+<title>ENCORE — one button, one song, one stage</title>
+<link rel="icon" href="data:,">
+<!--
+  Typeface license — the display face embedded below as a subsetted WOFF2.
+Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name "Alfa Slab".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<style>
+/* ENCORE design tokens — the single source of truth for the stage look.
+   Inlined verbatim into public/index.html's <style> at build; the app must
+   reference these variables, not raw values. */
+
+:root {
+  /* surfaces */
+  --bg-canvas: #141110;      /* stage void — warm near-black */
+  --bg-surface: #241d18;     /* amp cabinets, HUD strips */
+  --border-subtle: #4a3b2e;  /* stage trims, signage rules */
+
+  /* ink */
+  --text-primary: #f6e9d2;   /* warm paper: score, prompts, marquee, ticket stock */
+  --text-muted: #a08a6c;    /* secondary lines */
+
+  /* hardware */
+  --brass: #8a6a3c;          /* amp corner frames, fuse sockets, pilot bezels */
+  --brass-hi: #c9a468;       /* brass highlight edge */
+  --brass-dark: #5d4527;     /* brass in shadow */
+  --ink: #26190f;            /* ticket ink on paper stock */
+  --stamp: #9a2716;          /* "New best!" rubber-stamp red on paper */
+
+  /* light with one job each */
+  --accent-primary: #f2a93b; /* amber spotlight: primary action, PERFECT, player melody */
+  --layer-bass: #e2593a;    /* ember red amp pilot */
+  --layer-keys: #4fb286;    /* jade amp pilot */
+  --layer-lead: #ffd97a;    /* pale gold amp pilot */
+  --layer-choir: #f6e9d2;   /* cream lantern glow, crowd phone lights, Fever aura */
+  --danger: #d6361f;        /* MISS flash, blown fuses (large text/edges only) */
+
+  /* type */
+  --font-display: "Alfa Slab One", "Arial Black", sans-serif; /* subsetted WOFF2 embedded offline */
+  --font-body: "Trebuchet MS", "Segoe UI", sans-serif;
+
+  /* shape */
+  --radius-md: 50%;          /* round things only: fuse bulbs, pilot jewels, cones */
+  --stroke-hairline: 2px;    /* ring stroke width at the strike circle */
+}
+
+@font-face{
+  font-family:"Alfa Slab One";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(data:font/woff2;base64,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) format("woff2");
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background-color:var(--bg-canvas)}
+html{color-scheme:dark}
+body{
+  font-family:var(--font-body);
+  color:var(--text-primary);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  touch-action:none;
+  overscroll-behavior:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  cursor:default;
+}
+#stage{position:fixed;inset:0;display:block;width:100vw;height:100vh}
+#layer{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.off{display:none!important}
+
+/* ---- marquee ---------------------------------------------------------- */
+#marquee{position:absolute;top:max(16px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center}
+#title{
+  margin:0;padding:0 .14em;
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(36px,8.4vw,92px);line-height:1;letter-spacing:.055em;
+  color:var(--text-primary);
+  text-shadow:0 0 16px color-mix(in srgb, var(--accent-primary) 34%, transparent),0 0 58px color-mix(in srgb, var(--accent-primary) 16%, transparent);
+}
+#readout{margin:10px 0 0;font-size:16px;line-height:1.4;color:var(--text-muted);white-space:nowrap;opacity:0;transition:opacity .6s ease}
+body.scored #readout{opacity:1}
+#readout .lbl{color:var(--text-muted);letter-spacing:.02em;margin-right:6px}
+#readout .val{font-family:var(--font-display);font-size:26px;color:var(--text-muted);margin:0 4px 0 7px;letter-spacing:.04em;display:inline-block}
+#readout .mid{color:var(--text-muted);margin:0 3px}
+#readout .val.bump{animation:valbump .34s cubic-bezier(.2,.75,.3,1) 1}
+@keyframes valbump{0%{transform:scale(1)}28%{transform:scale(1.24) translateY(-2px)}100%{transform:scale(1)}}
+body.scored #readout .val{color:var(--text-primary)}
+
+/* ---- fuse rail: the stage fuse box ------------------------------------ */
+#fuses{
+  position:absolute;top:max(18px,calc(env(safe-area-inset-top,0px) + 2px));right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;gap:9px;align-items:center;padding:10px 12px;
+  background:
+    radial-gradient(circle at 6px 50%,var(--brass-hi) 0 1.1px,#100a05 1.5px,transparent 2.2px),
+    radial-gradient(circle at calc(100% - 6px) 50%,var(--brass-hi) 0 1.1px,#100a05 1.5px,transparent 2.2px),
+    linear-gradient(180deg,#3d2d1a 0%,#241a10 45%,#150e08 100%);
+  clip-path:polygon(3px 0,calc(100% - 3px) 0,100% 3px,100% calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,0 calc(100% - 3px),0 3px);
+}
+.flabel{font-size:16px;line-height:1;color:var(--text-primary);letter-spacing:.02em;margin-right:2px}
+.fuse{position:relative;z-index:1;width:12px;height:16px}
+.fuse::before{
+  content:"";position:absolute;left:0;top:0;width:12px;height:12px;
+  border-radius:47% 47% 44% 44%;
+  background:radial-gradient(circle at 42% 34%,#54452c 0 20%,#241a10 62%,#100a06 100%);
+  box-shadow:0 0 0 1.5px rgba(10,7,4,.8),inset 0 1px 2px rgba(0,0,0,.55);
+  transition:background .25s ease,box-shadow .25s ease;
+}
+.fuse::after{
+  content:"";position:absolute;left:3.5px;top:11px;width:5px;height:5px;border-radius:1px;
+  background:linear-gradient(180deg,var(--brass) 0%,var(--brass-dark) 100%);
+  box-shadow:0 1px 0 rgba(0,0,0,.6);
+}
+.fuse.on::before{
+  background:radial-gradient(circle at 42% 34%,#fff7e2 0 18%,color-mix(in srgb, var(--layer-choir) 92%, #b98a3c) 48%,#6b4d20 100%);
+  box-shadow:0 0 0 1.5px rgba(10,7,4,.8),inset 0 1px 2px rgba(0,0,0,.3),0 0 10px 2px color-mix(in srgb, var(--layer-choir) 45%, transparent);
+}
+.fuse.blown::before{
+  background:radial-gradient(circle at 42% 34%,#2c2115 0 20%,#171009 62%,#0b0704 100%);
+  box-shadow:0 0 0 1.5px rgba(10,7,4,.8),inset 0 1px 2px rgba(0,0,0,.6);
+}
+.fuse.justblown::before{animation:fuseburn .9s ease-out 1}
+@keyframes fuseburn{
+  0%{background:radial-gradient(circle at 42% 34%,#ffd9c4 0 20%,var(--danger) 55%,#3a1510 100%);box-shadow:0 0 0 1.5px rgba(10,7,4,.8),0 0 14px 4px color-mix(in srgb, var(--danger) 75%, transparent)}
+  55%{background:radial-gradient(circle at 42% 34%,#7a2010 0 20%,#3a1510 62%,#170b06 100%);box-shadow:0 0 0 1.5px rgba(10,7,4,.8),0 0 6px 2px color-mix(in srgb, var(--danger) 30%, transparent)}
+  100%{background:radial-gradient(circle at 42% 34%,#2c2115 0 20%,#171009 62%,#0b0704 100%);box-shadow:0 0 0 1.5px rgba(10,7,4,.8),inset 0 1px 2px rgba(0,0,0,.6)}
+}
+
+/* ---- the band: stage amp hardware -------------------------------------- */
+#band{
+  position:absolute;left:max(clamp(14px,4.5vw,84px),env(safe-area-inset-left,0px));top:50%;
+  transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  --bp:0;   /* beat pulse 0..1, driven by the render loop */
+}
+/* a real backline: each instrument keeps its own width on wide stages */
+@media (min-width:561px){
+  #cab-bass{width:clamp(100px,8vw,126px);height:clamp(56px,4.8vw,68px)}
+  #cab-keys{width:clamp(112px,9vw,142px)}
+  #cab-lead{width:clamp(88px,7vw,110px)}
+  #cab-choir{width:clamp(96px,7.6vw,120px)}
+}
+.cab{
+  --lit:0;
+  position:relative;
+  width:clamp(94px,7.6vw,120px);height:clamp(54px,4.6vw,66px);
+  background:
+    repeating-linear-gradient(0deg,rgba(255,236,200,.02) 0 1px,transparent 1px 3px),
+    linear-gradient(180deg,#32271c 0%,#241d18 52%,#161009 100%);
+  clip-path:var(--cabshape);
+  filter:drop-shadow(0 5px 9px rgba(0,0,0,.4));
+  transition:filter .4s ease;
+}
+.cab .shell{   /* brass corner brackets: hardware at the joints, no perimeter border */
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,transparent 0 3.4px,var(--brass) 3.4px 5.4px,transparent 6px) 0 0/16px 16px no-repeat,
+    linear-gradient(-135deg,transparent 0 3.4px,var(--brass) 3.4px 5.4px,transparent 6px) 100% 0/16px 16px no-repeat,
+    linear-gradient(45deg,transparent 0 3.4px,var(--brass) 3.4px 5.4px,transparent 6px) 0 100%/16px 16px no-repeat,
+    linear-gradient(-45deg,transparent 0 3.4px,var(--brass) 3.4px 5.4px,transparent 6px) 100% 100%/16px 16px no-repeat;
+  clip-path:var(--cabshape);
+}
+.cab .shell::after{  /* pilot light bleeding through the cabinet when powered */
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(64% 52% at 50% 34%,color-mix(in srgb, var(--pilot) 42%, transparent),transparent 74%);
+}
+.cab .art{position:absolute;inset:0;z-index:1}
+.cab .cabname{
+  position:absolute;left:11px;bottom:6px;z-index:3;line-height:1;
+  font-family:var(--font-display);font-size:16px;letter-spacing:.07em;
+  color:var(--text-muted);text-shadow:0 1px 0 rgba(0,0,0,.8);
+  transition:color .35s ease,text-shadow .35s ease;
+}
+.cab .pilot{
+  position:absolute;left:11px;top:9px;width:8px;height:8px;border-radius:50%;z-index:3;
+  box-shadow:0 0 0 1.5px var(--brass),inset 0 0 2px rgba(0,0,0,.8);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+/* each jewel carries a whisper of its layer colour, even dark */
+#cab-bass .pilot{background:radial-gradient(circle at 44% 36%,color-mix(in srgb, var(--layer-bass) 22%, #6b5230) 0 26%,color-mix(in srgb, var(--layer-bass) 10%, #241a10) 62%)}
+#cab-keys .pilot{background:radial-gradient(circle at 44% 36%,color-mix(in srgb, var(--layer-keys) 22%, #6b5230) 0 26%,color-mix(in srgb, var(--layer-keys) 10%, #241a10) 62%)}
+#cab-lead .pilot{background:radial-gradient(circle at 44% 36%,color-mix(in srgb, var(--layer-lead) 22%, #6b5230) 0 26%,color-mix(in srgb, var(--layer-lead) 10%, #241a10) 62%)}
+#cab-choir .pilot{background:radial-gradient(circle at 44% 36%,color-mix(in srgb, var(--layer-choir) 22%, #6b5230) 0 26%,#241a10 62%)}
+/* chassis silhouettes: one shape per instrument. The inner cut is 3px deeper
+   at every chamfer, so the brass reads as slim corner brackets, not a border */
+#cab-bass{--cabshape:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);--pilot:var(--layer-bass)}
+#cab-keys{--cabshape:polygon(2px 0,calc(100% - 2px) 0,100% 2px,100% 100%,0 100%);--pilot:var(--layer-keys)}
+#cab-lead{--cabshape:polygon(10px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 10px);--pilot:var(--layer-lead)}
+#cab-choir{--cabshape:polygon(8px 100%,0 calc(100% - 8px),0 15px,5px 8px,28% 0,72% 0,calc(100% - 5px) 8px,100% 15px,100% calc(100% - 8px),calc(100% - 8px) 100%);--pilot:var(--layer-choir)}
+/* BASS: woven baffle behind twin sub cones that breathe with the beat */
+#cab-bass .shell::before{
+  content:"";position:absolute;top:7%;bottom:38%;left:42%;right:4%;
+  background:
+    repeating-linear-gradient(45deg,rgba(0,0,0,.34) 0 1.2px,transparent 1.2px 3.4px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.34) 0 1.2px,transparent 1.2px 3.4px);
+}
+#cab-bass .art::before,#cab-bass .art::after{
+  content:"";position:absolute;top:5px;height:34%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 46% 40%,#4a3826 0 15%,#241a10 30% 58%,#171009 76%);
+  box-shadow:inset 0 0 0 1.6px #4a3826,0 0 0 1.5px #0d0906,inset 0 0 4px rgba(0,0,0,.7);
+}
+#cab-bass .art::before{right:33%;transform:scale(calc(1 + var(--bp)*(.01 + var(--lit)*.05)))}
+#cab-bass .art::after{right:8%;transform:scale(calc(1 + var(--bp)*(.008 + var(--lit)*.042)))}
+/* KEYS: ivory lip with ebony keys that press on the beat, above the nameplate.
+   Unlit, the ivories sit in shadow; powered on, they catch the light. */
+#cab-keys .art::before{
+  content:"";position:absolute;left:5%;right:5%;bottom:26px;height:12px;
+  background:
+    repeating-linear-gradient(90deg,rgba(22,14,7,.95) 0 1px,transparent 1px 7px),
+    linear-gradient(180deg,#7d6f4e 0%,#948460 42%,#544730 100%);
+  box-shadow:inset 0 -2px 3px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);
+  transform:translateY(calc(var(--bp)*var(--lit)*1.5px));
+}
+#cab-keys.lit .art::before{
+  background:
+    repeating-linear-gradient(90deg,rgba(22,14,7,.92) 0 1px,transparent 1px 7px),
+    linear-gradient(180deg,#cbbc98 0%,#e8dcba 42%,#a08e64 100%);
+  box-shadow:inset 0 -2px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28);
+}
+#cab-keys .art::after{
+  content:"";position:absolute;left:10%;right:10%;bottom:35px;height:4px;
+  background:repeating-linear-gradient(90deg,#15100a 0 3px,transparent 3px 13px);
+}
+/* LEAD: knob panel over cooling fins that tremble on the beat */
+#cab-lead .art::before{
+  content:"";position:absolute;left:8%;right:5%;top:32%;bottom:40%;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.42) 0 2px,rgba(255,226,180,.05) 2px 3.5px,transparent 3.5px 8px),
+    linear-gradient(180deg,#241b12 0%,#150e07 100%);
+  box-shadow:inset 0 0 0 1px #120c06;
+  transform:translateX(calc(var(--bp)*var(--lit)*.8px));
+}
+#cab-lead .art::after{
+  content:"";position:absolute;left:24%;right:6%;top:9%;height:14%;
+  background:radial-gradient(circle at 50% 50%,#4a3a26 0 32%,#221809 40%,transparent 52%);
+  background-size:16.6% 100%;
+}
+/* CHOIR: arched cabinet with a vintage woven-iron mic */
+#cab-choir .art::before{
+  content:"";position:absolute;left:50%;top:3%;height:38%;aspect-ratio:1;border-radius:50%;
+  transform:translateX(-50%) scale(calc(1 + var(--bp)*(.006 + var(--lit)*.03)));
+  background:
+    repeating-linear-gradient(45deg,rgba(0,0,0,.42) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.42) 0 1px,transparent 1px 3px),
+    radial-gradient(circle at 44% 36%,#5a422a 0%,#241a10 62%,#120c06 100%);
+  box-shadow:inset 0 0 0 1.5px #4a3826,0 0 0 2px #0d0906;
+}
+#cab-choir .art::after{
+  content:"";position:absolute;left:50%;top:calc(3% + 38%);height:12%;width:7%;
+  transform:translateX(-50%);
+  background:linear-gradient(180deg,#4d3a24 0%,#241a10 100%);
+  clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);
+}
+.cab.lit{
+  --lit:1;
+  filter:drop-shadow(0 5px 9px rgba(0,0,0,.4)) drop-shadow(0 0 26px -3px color-mix(in srgb, var(--pilot) 68%, transparent));
+}
+.cab.lit .shell::after{opacity:1}
+.cab.lit .pilot{
+  background:radial-gradient(circle at 44% 36%,color-mix(in srgb, var(--pilot) 55%, #fff) 0 22%,var(--pilot) 52%,#241a10 100%);
+  box-shadow:0 0 0 1.5px var(--brass),0 0 11px 2px var(--pilot),inset 0 0 2px rgba(0,0,0,.5);
+}
+.cab.lit .cabname{color:var(--text-primary);text-shadow:0 0 15px color-mix(in srgb, var(--accent-primary) 38%, transparent)}
+.cab.lit.poweron{animation:cabpower 1.3s cubic-bezier(.2,.7,.3,1) 1}
+.cab.lit.poweron .pilot{animation:pilotpower 1.3s cubic-bezier(.2,.7,.3,1) 1}
+.cab.lit.poweron .cabname{animation:namepower 1.3s ease-out 1}
+@keyframes cabpower{
+  0%{filter:drop-shadow(0 5px 9px rgba(0,0,0,.4)) drop-shadow(0 0 56px 16px color-mix(in srgb, var(--pilot) 55%, transparent))}
+  100%{filter:drop-shadow(0 5px 9px rgba(0,0,0,.4)) drop-shadow(0 0 22px -4px color-mix(in srgb, var(--pilot) 55%, transparent))}
+}
+@keyframes pilotpower{0%{box-shadow:0 0 0 1.5px var(--brass),0 0 34px 13px var(--pilot)}100%{box-shadow:0 0 0 1.5px var(--brass),0 0 11px 2px var(--pilot)}}
+@keyframes namepower{0%{text-shadow:0 0 30px color-mix(in srgb, var(--accent-primary) 85%, transparent)}100%{text-shadow:0 0 15px color-mix(in srgb, var(--accent-primary) 38%, transparent)}}
+.cab.blow{animation:cabblow .9s ease-out 1}
+.cab.blow .pilot{animation:pilotblow .9s ease-out 1}
+@keyframes cabblow{
+  0%{filter:drop-shadow(0 5px 9px rgba(0,0,0,.4)) drop-shadow(0 0 30px -2px color-mix(in srgb, var(--danger) 75%, transparent))}
+  100%{filter:drop-shadow(0 5px 9px rgba(0,0,0,.4))}
+}
+@keyframes pilotblow{
+  0%{background:radial-gradient(circle at 44% 36%,var(--danger) 0 40%,#3a1510 100%);box-shadow:0 0 0 1.5px var(--brass),0 0 16px 5px color-mix(in srgb, var(--danger) 80%, transparent)}
+  100%{background:radial-gradient(circle at 44% 36%,#6b5230 0 26%,#241a10 60%);box-shadow:0 0 0 1.5px var(--brass),inset 0 0 2px rgba(0,0,0,.8)}
+}
+
+/* ---- stage words ------------------------------------------------------ */
+#judge{
+  position:absolute;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);
+  margin:0;font-family:var(--font-display);
+  font-size:clamp(22px,3.3vw,34px);line-height:1;letter-spacing:.02em;
+  color:var(--accent-primary);opacity:0;
+  text-shadow:0 0 24px color-mix(in srgb, var(--accent-primary) 45%, transparent);
+}
+#judge.show{animation:judgepop .72s cubic-bezier(.2,.72,.3,1) 1}
+#judge.good{color:var(--text-primary);text-shadow:0 0 22px color-mix(in srgb, var(--text-primary) 35%, transparent)}
+#judge.miss{color:var(--danger);text-shadow:0 2px 12px rgba(10,7,4,.95),0 0 26px color-mix(in srgb, var(--danger) 55%, transparent)}
+@keyframes judgepop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.84)}
+  14%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}
+  34%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-56%) scale(1)}
+}
+#prompt{
+  position:absolute;left:50%;top:calc(var(--cy) + var(--sr) + 38px);transform:translateX(-50%);
+  margin:0;width:min(88vw,560px);text-align:center;
+  font-size:18px;line-height:1.45;color:var(--text-primary);
+  text-shadow:0 2px 18px rgba(0,0,0,.85);
+}
+#tagline{
+  position:absolute;left:50%;top:calc(var(--cy) + var(--sr) + 66px);transform:translateX(-50%);
+  margin:0;font-size:16px;line-height:1.4;color:var(--text-muted);
+  white-space:nowrap;width:max-content;max-width:92vw;text-align:center;
+  text-shadow:0 2px 14px rgba(0,0,0,.85);
+}
+#bestline{
+  position:absolute;left:50%;top:calc(var(--cy) + var(--sr) + 104px);transform:translateX(-50%);
+  margin:0;font-size:16px;line-height:1.4;color:var(--text-muted);white-space:nowrap;
+}
+#nosound{
+  position:absolute;left:50%;top:calc(var(--cy) - var(--sr) - 44px);transform:translateX(-50%);
+  margin:0;width:min(92vw,430px);text-align:center;text-wrap:balance;
+  font-size:16px;line-height:1.4;color:var(--text-primary);
+  text-shadow:0 2px 14px rgba(0,0,0,.85);
+}
+
+/* ---- the bill: a notched concert ticket ------------------------------- */
+#bill{
+  position:absolute;left:50%;top:var(--cy);transform:translate(-50%,-50%);margin:0;
+  width:min(78vw,336px);
+  filter:drop-shadow(0 24px 46px rgba(0,0,0,.55)) drop-shadow(0 0 36px color-mix(in srgb, var(--accent-primary) 26%, transparent));
+}
+#bill:not(.off){animation:billin .55s cubic-bezier(.2,.75,.3,1) 1}
+@keyframes billin{
+  0%{opacity:0;transform:translate(-50%,-47%) scale(.94)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+#bill .tk{
+  --pf:31px;   /* stub perforation line: punch notches at both ends */
+  display:flex;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+  -webkit-mask-image:radial-gradient(circle at var(--pf) 0,transparent 8px,#000 8.8px),radial-gradient(circle at var(--pf) 100%,transparent 8px,#000 8.8px);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(circle at var(--pf) 0,transparent 8px,#000 8.8px),radial-gradient(circle at var(--pf) 100%,transparent 8px,#000 8.8px);
+  mask-composite:intersect;
+  background:
+    repeating-linear-gradient(0deg,rgba(122,84,40,.06) 0 1px,transparent 1px 2px),
+    repeating-linear-gradient(90deg,rgba(122,84,40,.045) 0 1px,transparent 1px 3px),
+    radial-gradient(150% 130% at 50% -10%,#fbf2dd 0%,var(--text-primary) 48%,#e6d3a9 100%);
+  color:var(--ink);
+}
+#bill .stub{
+  flex:0 0 31px;position:relative;
+  border-right:2px dashed color-mix(in srgb, var(--ink) 42%, transparent);
+}
+#bill .stub b{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(180deg);
+  writing-mode:vertical-rl;font-family:var(--font-display);font-weight:400;
+  font-size:16px;letter-spacing:.16em;color:var(--border-subtle);
+}
+#bill .tk-main{flex:1;min-width:0;padding:15px 20px 14px 18px;text-align:left}
+#billhead{margin:0 0 9px;font-family:var(--font-body);font-weight:700;font-size:18px;line-height:1.3;color:var(--ink)}
+.brow{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:0;padding:2px 0;white-space:nowrap}
+.blabel{font-size:18px;line-height:1.35;color:var(--border-subtle)}
+.bval{font-family:var(--font-display);font-size:clamp(24px,2.9vw,30px);line-height:1.15;color:var(--ink);letter-spacing:.02em}
+#newbest{
+  margin:10px 0 0;width:max-content;padding:1px 9px 2px;
+  font-family:var(--font-display);font-size:16px;line-height:1.3;letter-spacing:.06em;
+  color:var(--stamp);border:2px solid color-mix(in srgb, var(--stamp) 55%, transparent);
+  transform:rotate(-2.5deg);
+}
+body[data-state="bow"] #band{transform:translateY(-50%) scale(.9);transform-origin:left center}
+
+/* the fuse rail hangs at the marquee's top-right corner on narrow screens,
+   where the title would crowd the labelled desktop plate */
+@media (max-width:700px){
+  #fuses{top:max(22px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));gap:9px;padding:8px 11px}
+  .flabel{display:none}
+}
+/* below 420px the wordmark tracks the viewport and the rail slims, so the
+   final E clears the rail on every common phone width */
+@media (max-width:420px){
+  #title{font-size:7.8vw}
+  #fuses{gap:6px;padding:8px 8px}
+  .fuse{width:10px;height:14px}
+  .fuse::before{width:10px;height:10px}
+  .fuse::after{left:3px;top:10px;width:4px;height:4px}
+}
+@media (max-width:560px){
+  #marquee{top:max(22px,env(safe-area-inset-top,0px))}
+  #bill{width:min(84vw,330px)}
+  #bill .tk{--pf:28px}
+  #bill .stub{flex-basis:28px}
+  #bill .tk-main{padding:13px 16px 12px 14px}
+  #bill .brow{gap:12px}
+  #band{
+    top:calc(max(16px,env(safe-area-inset-top,0px)) + 140px);
+    left:50%;transform:translateX(-50%);
+    display:grid;grid-template-columns:auto auto;gap:12px;
+  }
+  .cab{width:clamp(88px,24vw,104px);height:47px}
+  .cab .cabname{font-size:16px;left:10px;bottom:5px;letter-spacing:.05em}
+  .cab .pilot{left:10px;top:8px}
+  /* art confined to the top of each chassis, clear of the nameplates */
+  #cab-bass .art::before,#cab-bass .art::after{top:2px;height:36%}
+  #cab-bass .shell::before{top:6%;bottom:52%}
+  #cab-keys .art::before{bottom:22px;height:9px}
+  #cab-keys .art::after{left:26%;right:10%;bottom:30px;height:3.5px}
+  #cab-lead .art::before{left:24%;right:5%;top:30%;bottom:50%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 2.5px,rgba(255,226,180,.06) 2.5px 4.5px,transparent 4.5px 11px),linear-gradient(180deg,#241b12 0%,#150e07 100%)}
+  #cab-lead .art::after{top:7%;height:12%}
+  #cab-choir .art::before{top:2%;height:40%}
+  #cab-choir .art::after{top:calc(2% + 40%);height:7%}
+  body[data-state="bow"] #band{transform:translateX(-50%) scale(.94);transform-origin:left top}
+}
+@media (prefers-reduced-motion: reduce){
+  .fuse.justblown::before{animation:none}
+  .cab.blow{animation:none;filter:drop-shadow(0 5px 9px rgba(0,0,0,.4)) drop-shadow(0 0 12px -4px color-mix(in srgb, var(--danger) 55%, transparent))}
+  .cab.blow .pilot{animation:none;background:radial-gradient(circle at 44% 36%,#6a2418 0 40%,#241a10 100%)}
+  .cab.lit.poweron{animation:none}
+  .cab.lit.poweron .pilot{animation:none}
+  .cab.lit.poweron .cabname{animation:none}
+  #judge.show{animation:judgefade .8s ease-out 1}
+  #bill:not(.off){animation:none}
+  #readout .val.bump{animation:none}
+  @keyframes judgefade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="layer">
+  <div id="marquee">
+    <h1 id="title" data-text>ENCORE</h1>
+    <p id="readout"><span class="lbl" data-text>Score</span><span id="score" class="val" data-text>0</span><span class="mid" aria-hidden="true">·</span><span class="lbl" data-text>Streak</span><span id="streak" class="val" data-text>0</span></p>
+  </div>
+  <div id="fuses" aria-hidden="false">
+    <span class="flabel" data-text>Fuses</span><span class="fuse on"></span><span class="fuse on"></span><span class="fuse on"></span>
+  </div>
+  <div id="band">
+    <div class="cab" id="cab-bass"><span class="shell" aria-hidden="true"></span><span class="art" aria-hidden="true"></span><span class="pilot" aria-hidden="true"></span><span class="cabname" data-text>BASS</span></div>
+    <div class="cab" id="cab-keys"><span class="shell" aria-hidden="true"></span><span class="art" aria-hidden="true"></span><span class="pilot" aria-hidden="true"></span><span class="cabname" data-text>KEYS</span></div>
+    <div class="cab" id="cab-lead"><span class="shell" aria-hidden="true"></span><span class="art" aria-hidden="true"></span><span class="pilot" aria-hidden="true"></span><span class="cabname" data-text>LEAD</span></div>
+    <div class="cab" id="cab-choir"><span class="shell" aria-hidden="true"></span><span class="art" aria-hidden="true"></span><span class="pilot" aria-hidden="true"></span><span class="cabname" data-text>CHOIR</span></div>
+  </div>
+  <p id="judge" data-text></p>
+  <p id="nosound" class="off" data-text>No sound on this device — the show goes on.</p>
+  <p id="prompt" data-text>Tap any key to take the stage.</p>
+  <p id="tagline" data-text>One button. Every note is yours.</p>
+  <p id="bestline" class="off" data-text></p>
+  <div id="bill" class="off">
+    <div class="tk">
+      <span class="stub" aria-hidden="true"><b data-text>ENCORE</b></span>
+      <div class="tk-main">
+        <p id="billhead" data-text>The band bows.</p>
+        <p class="brow"><span class="blabel" data-text>Score</span><span id="billscore" class="bval" data-text>0</span></p>
+        <p class="brow"><span class="blabel" data-text>Best streak</span><span id="billstreak" class="bval" data-text>0</span></p>
+        <p class="brow"><span class="blabel" data-text>Band size</span><span id="billband" class="bval" data-text>0 of 4</span></p>
+        <p id="newbest" class="off" data-text>New best!</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+
+/* ------------------------------------------------------------------ clock */
+var BPM = 102;
+var T = 60 / BPM;              /* 0.588 s per beat */
+var WIN = 0.18;                /* judgement window, seconds each side */
+var PERF = 0.07;               /* perfect window */
+var COOL = 0.36;               /* anti-mash cooldown after any press */
+var FAST = 0.50;                /* presses closer than this are "fast"; at most one
+                                   fast press in a row is admitted. Real play's short
+                                   gaps are isolated (a late tap then an early one),
+                                   so every real press still judges; a constant-rate
+                                   train below this spacing admits one press and is
+                                   then absorbed until it pauses for half a second,
+                                   so it can never chain rings or light the band */
+var fastAdmit = false;
+var FLIGHT = 2 * T;            /* a ring takes two beats to reach the strike circle */
+var SCORE_FROM = 6;            /* first scored crossing: four count-in rings, then a beat of air */
+var SOUR_AT = 0.30;            /* miss tone, after the window closes */
+var MISS_AT = 0.40;            /* miss lands: fuse, streak, cabinet */
+var TAU = Math.PI * 2;
+
+var reduce = false;
+try {
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  reduce = !!mq.matches;
+  if (mq.addEventListener) mq.addEventListener('change', function(e){ reduce = e.matches; });
+} catch (e) {}
+
+/* --------------------------------------------------------------- the DOM */
+function $(id){ return document.getElementById(id); }
+var canvas = $('stage');
+var g2 = canvas.getContext('2d', { alpha: false });
+var elTitle = $('title'), elScore = $('score'), elStreak = $('streak');
+var elJudge = $('judge'), elPrompt = $('prompt'), elBest = $('bestline'), elTag = $('tagline');
+var elNoSound = $('nosound'), elBill = $('bill'), elBand = $('band');
+var elBillScore = $('billscore'), elBillStreak = $('billstreak'), elBillBand = $('billband');
+var elNewBest = $('newbest');
+var elFuses = [].slice.call(document.querySelectorAll('.fuse'));
+var CABS = [
+  { key:'bass',  name:'BASS',  thr:4,  el:$('cab-bass')  },
+  { key:'keys',  name:'KEYS',  thr:8,  el:$('cab-keys')  },
+  { key:'lead',  name:'LEAD',  thr:14, el:$('cab-lead')  },
+  { key:'choir', name:'CHOIR', thr:20, el:$('cab-choir') }
+];
+
+/* --------------------------------------------------------------- colours */
+var css = getComputedStyle(document.documentElement);
+function tok(n){ var v = css.getPropertyValue(n); return (v || '').trim(); }
+var C = {
+  bg: tok('--bg-canvas'), surf: tok('--bg-surface'), line: tok('--border-subtle'),
+  ink: tok('--text-primary'), muted: tok('--text-muted'), amber: tok('--accent-primary'),
+  bass: tok('--layer-bass'), keys: tok('--layer-keys'), lead: tok('--layer-lead'),
+  choir: tok('--layer-choir'), danger: tok('--danger')
+};
+function rgbOf(hex){
+  var h = String(hex).replace('#','');
+  if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var n = parseInt(h, 16);
+  if (!isFinite(n)) n = 0xffffff;
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function rgba(hex, a){
+  var c = rgbOf(hex);
+  return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')';
+}
+function shade(hex, k){
+  var c = rgbOf(hex);
+  return 'rgb(' + Math.round(c[0]*k) + ',' + Math.round(c[1]*k) + ',' + Math.round(c[2]*k) + ')';
+}
+function makeGlow(hex){
+  var s = document.createElement('canvas'); s.width = 64; s.height = 64;
+  var g = s.getContext('2d');
+  var c = rgbOf(hex);
+  var gr = g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',1)');
+  gr.addColorStop(0.32,'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.45)');
+  gr.addColorStop(0.7, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.12)');
+  gr.addColorStop(1,   'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+  g.fillStyle = gr; g.fillRect(0,0,64,64);
+  return s;
+}
+var GLOW = {
+  amber: makeGlow(C.amber), cream: makeGlow(C.ink), danger: makeGlow(C.danger),
+  bass: makeGlow(C.bass), keys: makeGlow(C.keys), lead: makeGlow(C.lead)
+};
+
+/* --------------------------------------------------------------- format */
+function fmt(n){
+  n = Number(n);
+  if (!isFinite(n)) n = 0;
+  try { return Math.round(n).toLocaleString('en-US'); } catch (e) { return String(Math.round(n)); }
+}
+
+/* ------------------------------------------------------------- the score */
+var LS_KEY = 'encore.best.v1';
+var best = { score: 0, streak: 0 };
+function loadBest(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && isFinite(o.score) && isFinite(o.streak)) {
+      best.score = Math.max(0, Math.round(o.score));
+      best.streak = Math.max(0, Math.round(o.streak));
+    }
+  } catch (e) {}
+}
+function saveBest(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify({ score: best.score, streak: best.streak })); } catch (e) {}
+}
+loadBest();
+
+/* ---------------------------------------------------------- music tables */
+var NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function noteName(m){ return NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
+var MEL_MIDI = [
+  69, 72, 76, 74,  72, 69, 67, 69,
+  72, 76, 79, 76,  74, 72, 69, 72,
+  76, 79, 81, 79,  76, 74, 72, 74,
+  76, 74, 72, 69,  67, 69, 72, 69
+];
+var MEL = MEL_MIDI.map(function(m){ return { m: m, n: noteName(m) }; });
+var CHORDS = [
+  { root: 45, tones: [57, 60, 64] },  /* Am */
+  { root: 41, tones: [53, 57, 60] },  /* F  */
+  { root: 48, tones: [55, 60, 64] },  /* C  */
+  { root: 43, tones: [55, 59, 62] }   /* G  */
+];
+function hz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+/* ------------------------------------------------------------- the game */
+var state = 'attract';
+var score = 0, streak = 0, bestStreak = 0, fusesLeft = 3, noteIdx = 0;
+var litArr = [false, false, false, false], litCount = 0, peakBand = 0;
+var lastNote = MEL[0].n;
+var lastJudge = null;
+var startAt = null, schedN = 0, rings = [], nextRingN = 1;
+var lastPressT = -1e9;
+var aura = 0, missT = 0, bowMix = 0, shakeT = 0, recoil = 0;
+var parts = [], ripples = [];
+var minTextPx = 16;
+var bowStart = 0;
+
+var E = {
+  state: 'attract', beatPeriodMs: Math.round(T * 1000), nextBeatTime: 0,
+  score: 0, streak: 0, lit: [], fusesLeft: 3, lastJudge: null, lastNote: MEL[0].n,
+  best: best, layout: { minTextPx: 16, ringRadiusPx: 0, strikeRadiusPx: 100 },
+  master: null
+};
+window.__encore = E;
+
+/* ---------------------------------------------------------------- audio */
+var actx = null, master = null, comp = null, gains = {}, noiseBuf = null;
+var audioMode = 'idle';        /* idle | pending | audio | none */
+var audioReady = false;
+var audioRetries = 0;
+var clockMode = 'virtual';
+var vEpoch = 0;
+
+function nowT(){
+  if (clockMode === 'audio' && actx) return actx.currentTime;
+  return performance.now() / 1000 - vEpoch;
+}
+function toVirtual(){
+  var last = (clockMode === 'audio' && actx) ? actx.currentTime : nowT();
+  clockMode = 'virtual';
+  vEpoch = performance.now() / 1000 - last;
+  lastPressT = -1e9;
+}
+
+function buildNoise(){
+  if (!actx) return;
+  var len = Math.floor(actx.sampleRate * 0.4);
+  var b = actx.createBuffer(1, len, actx.sampleRate);
+  var d = b.getChannelData(0);
+  var s = 0x2545f491;
+  for (var i = 0; i < len; i++){
+    s ^= s << 13; s ^= s >>> 17; s ^= s << 5;
+    d[i] = ((s >>> 0) / 4294967296) * 2 - 1;
+  }
+  noiseBuf = b;
+}
+
+function buildAudio(){
+  master = actx.createGain();
+  master.gain.value = 0.9;
+  comp = actx.createDynamicsCompressor();
+  try {
+    comp.threshold.value = -16;
+    comp.knee.value = 18;
+    comp.ratio.value = 3.5;
+    comp.attack.value = 0.004;
+    comp.release.value = 0.22;
+  } catch (e) {}
+  master.connect(comp);
+  comp.connect(actx.destination);
+  var keys = ['bass','keys','lead','choir'];
+  for (var i = 0; i < keys.length; i++){
+    var gn = actx.createGain();
+    gn.gain.value = 0.0001;
+    gn.connect(master);
+    gains[keys[i]] = gn;
+  }
+  buildNoise();
+  E.master = master;
+}
+
+function unlockAudio(){
+  if (audioMode !== 'idle') return;
+  audioMode = 'pending';
+  var Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor){ settle(false, null); return; }
+  var c;
+  try { c = new Ctor(); } catch (e) { settle(false, null); return; }
+  var done = false;
+  function settle(ok, ctx){
+    if (done) return;
+    done = true;
+    if (ok && ctx && ctx.state === 'running'){
+      actx = ctx;
+      try { buildAudio(); } catch (e) { audioMode = 'none'; onAudioSettled(); return; }
+      audioMode = 'audio';
+    } else {
+      try { if (c && typeof c.close === 'function') c.close(); } catch (e) {}
+      audioMode = 'none';
+    }
+    onAudioSettled();
+  }
+  try {
+    var p = null;
+    if (typeof c.resume === 'function') p = c.resume();
+    var okp = (p && typeof p.then === 'function')
+      ? p.then(function(){ return true; }, function(){ return false; })
+      : Promise.resolve(true);
+    var timeout = new Promise(function(res){ setTimeout(function(){ res(false); }, 300); });
+    Promise.race([okp, timeout]).then(function(ok){ settle(!!ok, c); });
+  } catch (e) { settle(false, c); }
+}
+
+function onAudioSettled(){
+  audioReady = true;
+  if (audioMode === 'audio'){ clockMode = 'audio'; E.master = master; }
+  else { clockMode = 'virtual'; vEpoch = performance.now() / 1000; E.master = null; }
+  lastPressT = -1e9;
+  updateChrome();
+}
+
+/* ------------------------------------------------------------ audio voice */
+function pulse(t, amp, strong){
+  if (audioMode !== 'audio' || !actx) return;
+  var o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(150, t);
+  o.frequency.exponentialRampToValueAtTime(strong ? 52 : 60, t + 0.08);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.30 * amp, t + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + 0.19);
+  if (noiseBuf){
+    var s = actx.createBufferSource(); s.buffer = noiseBuf;
+    var bp = actx.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = 3000; bp.Q.value = 1.1;
+    var ng = actx.createGain();
+    ng.gain.setValueAtTime(0.075 * amp, t);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+    s.connect(bp); bp.connect(ng); ng.connect(master);
+    s.start(t); s.stop(t + 0.06);
+  }
+}
+
+function tone(t, midi, dur, peak, type, out){
+  if (audioMode !== 'audio' || !actx) return;
+  var f = hz(midi);
+  var o1 = actx.createOscillator(), o2 = actx.createOscillator();
+  o1.type = type || 'triangle'; o2.type = 'sine';
+  o1.frequency.value = f; o2.frequency.value = f * 2.003;
+  var lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
+  lp.frequency.setValueAtTime(Math.min(11000, f * 9), t);
+  lp.frequency.exponentialRampToValueAtTime(Math.max(320, f * 2.3), t + Math.max(0.08, dur));
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0005, peak), t + 0.007);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out || master);
+  o1.start(t); o2.start(t);
+  o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+}
+
+function bassNote(t, midi, long){
+  if (audioMode !== 'audio' || !actx) return;
+  var f = hz(midi), d = long ? 0.8 : 0.44;
+  var o = actx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f;
+  var o2 = actx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f / 2;
+  var lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 3.2;
+  lp.frequency.setValueAtTime(560, t);
+  lp.frequency.exponentialRampToValueAtTime(170, t + 0.3);
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.19, t + 0.014);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(gains.bass);
+  o.start(t); o2.start(t); o.stop(t + d + 0.05); o2.stop(t + d + 0.05);
+}
+
+function keysChord(t, tones){
+  for (var i = 0; i < tones.length; i++) tone(t, tones[i], 0.33, 0.05, 'triangle', gains.keys);
+}
+
+function choirPad(t, tones, dur){
+  if (audioMode !== 'audio' || !actx) return;
+  for (var i = 0; i < tones.length; i++){
+    var f = hz(tones[i] + 12);
+    var o1 = actx.createOscillator(), o2 = actx.createOscillator(), o3 = actx.createOscillator();
+    o1.type = 'sawtooth'; o2.type = 'sawtooth'; o3.type = 'triangle';
+    o1.frequency.value = f * 0.997; o2.frequency.value = f * 1.004; o3.frequency.value = f / 2;
+    var lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.9;
+    lp.frequency.setValueAtTime(520, t);
+    lp.frequency.linearRampToValueAtTime(1150, t + dur * 0.5);
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.032, t + dur * 0.35);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o1.connect(lp); o2.connect(lp); o3.connect(lp); lp.connect(g); g.connect(gains.choir);
+    o1.start(t); o2.start(t); o3.start(t);
+    o1.stop(t + dur + 0.1); o2.stop(t + dur + 0.1); o3.stop(t + dur + 0.1);
+  }
+}
+
+function sourTone(t){
+  if (audioMode !== 'audio' || !actx) return;
+  var o1 = actx.createOscillator(), o2 = actx.createOscillator();
+  o1.type = 'sawtooth'; o2.type = 'sawtooth';
+  o1.frequency.setValueAtTime(233.08, t);
+  o2.frequency.setValueAtTime(246.94, t);
+  o1.frequency.linearRampToValueAtTime(224, t + 0.4);
+  o2.frequency.linearRampToValueAtTime(238, t + 0.4);
+  var lp = actx.createBiquadFilter(); lp.type = 'lowpass';
+  lp.frequency.value = 1400; lp.Q.value = 2.2;
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.3, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+  o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master);
+  o1.start(t); o2.start(t);
+  o1.stop(t + 0.45); o2.stop(t + 0.45);
+}
+
+function setLayerGain(i, on){
+  var g = gains[CABS[i].key];
+  if (!g || !actx) return;
+  var t = actx.currentTime;
+  try {
+    g.gain.cancelScheduledValues(t);
+    g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t);
+    g.gain.exponentialRampToValueAtTime(on ? 1 : 0.0001, t + (on ? 0.14 : 0.4));
+  } catch (e) {}
+}
+
+/* ---------------------------------------------------------- audio schedule */
+function scheduleBeat(n, t){
+  var isPerf = n >= SCORE_FROM;
+  pulse(t, isPerf ? 1 : 0.88, n === 4);
+  if (!isPerf) return;
+  var b = n - SCORE_FROM;
+  var ch = CHORDS[Math.floor(b / 4) % 4];
+  if (litArr[0]) bassNote(t, ch.root, b % 4 === 0);
+  if (litArr[1]) keysChord(t, ch.tones);
+  if (litArr[3] && b % 4 === 0) choirPad(t, ch.tones, T * 3.9);
+}
+
+function scheduleAudio(now){
+  if (audioMode !== 'audio' || !actx || startAt === null) return;
+  if (state !== 'countin' && state !== 'perform') return;
+  var horizon = now + 0.14;
+  if (schedN === 0) schedN = 1;
+  while (startAt + schedN * T <= horizon){
+    var t = startAt + schedN * T;
+    if (t > now - 0.05) scheduleBeat(schedN, t);
+    schedN++;
+  }
+}
+
+/* ----------------------------------------------------------- judgement */
+function nearestInbound(now){
+  var bestR = null;
+  for (var i = 0; i < rings.length; i++){
+    var r = rings[i];
+    if (!r.scored) continue;
+    if (r.C > now + 0.0005 && (!bestR || r.C < bestR.C)) bestR = r;
+  }
+  return bestR;
+}
+function ringRadius(r, now){
+  if (!r) return 0;
+  var p = 1 - (r.C - now) / FLIGHT;
+  if (p < 0) p = 0;
+  if (p > 1) p = 1;
+  return strikeR * p;
+}
+
+function ensureRings(now){
+  if (startAt === null){ rings = []; return; }
+  var horizon = now + 2.7 * T;
+  while (startAt + nextRingN * T <= horizon){
+    if (nextRingN === 5){ nextRingN = SCORE_FROM; continue; }
+    rings.push({ n: nextRingN, C: startAt + nextRingN * T, scored: nextRingN >= SCORE_FROM,
+                 judged: false, missed: false });
+    nextRingN++;
+  }
+  var cut = now - 0.9, keep = [];
+  for (var i = 0; i < rings.length; i++){ if (rings[i].C > cut) keep.push(rings[i]); }
+  rings = keep;
+}
+
+function checkMisses(now){
+  if (state !== 'perform') return;
+  for (var i = 0; i < rings.length; i++){
+    var r = rings[i];
+    if (r.scored && !r.judged && !r.missed && now > r.C + MISS_AT){
+      r.missed = true;
+      registerMiss(r, now);
+      if (state !== 'perform') break;
+    }
+  }
+}
+
+function tryJudge(t){
+  var pick = null, bestAbs = 1e9;
+  for (var i = 0; i < rings.length; i++){
+    var r = rings[i];
+    if (!r.scored || r.judged || r.missed) continue;
+    var off = t - r.C;
+    if (Math.abs(off) <= WIN && Math.abs(off) < bestAbs){ pick = r; bestAbs = Math.abs(off); }
+  }
+  if (!pick) return false;
+  pick.judged = true;
+  var offMs = (t - pick.C) * 1000;
+  var perfect = Math.abs(offMs) <= PERF * 1000;
+  streak++;
+  if (streak > bestStreak) bestStreak = streak;
+  var pts = (perfect ? 100 : 60) + Math.min(streak, 20) * 5;
+  score += pts;
+  lastJudge = { outcome: perfect ? 'perfect' : 'good', offsetMs: Math.round(offMs) };
+  var note = MEL[noteIdx % MEL.length];
+  noteIdx++;
+  lastNote = note.n;
+  if (audioMode === 'audio' && actx){
+    var at = actx.currentTime + 0.004;
+    tone(at, note.m, 0.62, 0.2, 'triangle', master);
+    if (litArr[2]) tone(at, note.m + 7, 0.34, 0.055, 'triangle', gains.lead);
+  }
+  hitBurst(perfect);
+  if (!reduce) recoil = 1;
+  flashJudge(perfect ? 'Perfect!' : 'Good', perfect ? '' : 'good');
+  for (var k = 0; k < 4; k++){
+    if (!litArr[k] && streak >= CABS[k].thr){ lightCab(k); break; }
+  }
+  updateScore();
+  return true;
+}
+
+function registerMiss(r, now){
+  fusesLeft = Math.max(0, fusesLeft - 1);
+  streak = 0;
+  lastJudge = { outcome: 'miss', offsetMs: Math.round(WIN * 1000) };
+  flashJudge('Miss', 'miss');
+  dimNewest();
+  paintFuses();
+  var idx = fusesLeft;
+  if (idx >= 0 && idx < elFuses.length){
+    elFuses[idx].classList.add('justblown');
+    (function(el){
+      setTimeout(function(){ el.classList.remove('justblown'); }, 950);
+    })(elFuses[idx]);
+  }
+  if (audioMode === 'audio' && actx){
+    var at = Math.max(actx.currentTime + 0.006, r.C + SOUR_AT);
+    sourTone(at);
+  }
+  missT = 1;
+  if (!reduce) shakeT = 1;   /* subtle stage shake, never under reduced motion */
+  aura = 0;
+  updateScore();
+  if (fusesLeft <= 0) endRun(now);
+}
+
+function lightCab(i){
+  litArr[i] = true; litCount++;
+  if (litCount > peakBand) peakBand = litCount;
+  CABS[i].el.classList.remove('blow');
+  CABS[i].el.classList.add('lit');
+  CABS[i].el.classList.add('poweron');
+  (function(el){ setTimeout(function(){ el.classList.remove('poweron'); }, 1450); })(CABS[i].el);
+  setLayerGain(i, true);
+  var r = cabRects[i];
+  if (r) cabBurst(r.right - 14, r.bottom - 8, CABS[i].key);
+}
+function dimNewest(){
+  for (var i = 3; i >= 0; i--){
+    if (litArr[i]){
+      litArr[i] = false;
+      if (litCount > 0) litCount--;
+      CABS[i].el.classList.remove('lit');
+      CABS[i].el.classList.add('blow');
+      (function(el, idx){
+        setTimeout(function(){
+          if (!litArr[idx]) el.classList.remove('blow');
+        }, 950);
+      })(CABS[i].el, i);
+      setLayerGain(i, false);
+      return;
+    }
+  }
+}
+
+/* --------------------------------------------------------------- the run */
+var prevScore = -1, prevStreak = -1;
+function paintFuses(){
+  for (var i = 0; i < elFuses.length; i++){
+    var on = i < fusesLeft;
+    elFuses[i].classList.toggle('on', on);
+    elFuses[i].classList.toggle('blown', !on);
+  }
+}
+function updateScore(){
+  if (score !== prevScore){
+    elScore.textContent = fmt(score);
+    if (score > prevScore && score > 0) bumpVal(elScore);
+    prevScore = score;
+  }
+  if (streak !== prevStreak){
+    elStreak.textContent = fmt(streak);
+    if (streak > prevStreak && streak > 0) bumpVal(elStreak);
+    prevStreak = streak;
+  }
+  document.body.classList.toggle('scored', score > 0);
+}
+function bumpVal(el){
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+}
+function flashJudge(txt, kind){
+  elJudge.textContent = txt;
+  elJudge.className = '';
+  void elJudge.offsetWidth;
+  elJudge.className = 'show' + (kind ? ' ' + kind : '');
+}
+
+function beginRun(){
+  score = 0; streak = 0; bestStreak = 0; fusesLeft = 3; noteIdx = 0;
+  litArr = [false, false, false, false]; litCount = 0; peakBand = 0;
+  rings = []; nextRingN = 1; schedN = 0; startAt = null;
+  aura = 0; missT = 0; bowMix = 0; parts.length = 0; ripples.length = 0;
+  lastJudge = null; lastNote = MEL[0].n;
+  fastAdmit = false;
+  for (var i = 0; i < 4; i++) CABS[i].el.classList.remove('lit', 'blow');
+  for (var f = 0; f < elFuses.length; f++) elFuses[f].classList.remove('justblown');
+  paintFuses(); updateScore();
+  state = 'countin';
+  updateChrome();
+  if (audioMode === 'none' && audioRetries < 1){
+    /* one second chance: a slow first resume should not silence the whole session */
+    audioRetries++;
+    audioMode = 'idle';
+    audioReady = false;
+  }
+  if (audioMode === 'idle' || audioMode === 'pending') unlockAudio();
+  else if (audioMode === 'audio' && actx && actx.state === 'suspended'){
+    try { actx.resume(); } catch (e) {}
+  }
+}
+
+function endRun(now){
+  state = 'bow';
+  elJudge.className = '';  /* final-r1 P3: snap the judgement word off so it cannot fade across the ticket */
+  elJudge.textContent = '';
+  bowStart = now;
+  startAt = null; schedN = 0; rings = [];
+  var isNew = score > best.score;
+  if (isNew) best.score = score;
+  if (bestStreak > best.streak) best.streak = bestStreak;
+  saveBest();
+  elBillScore.textContent = fmt(score);
+  elBillStreak.textContent = fmt(best.streak);
+  elBillBand.textContent = peakBand + ' of 4';
+  elNewBest.classList.toggle('off', !isNew);
+  updateChrome();
+}
+
+/* ----------------------------------------------------------------- chrome */
+function updateChrome(){
+  var playing = (state === 'countin' || state === 'perform');
+  if (state === 'attract') elPrompt.textContent = 'Tap any key to take the stage.';
+  else if (state === 'bow') elPrompt.textContent = 'Tap any key for one more song.';
+  elPrompt.classList.toggle('off', playing);
+  elTag.classList.toggle('off', state !== 'attract');
+  elBest.textContent = best.score > 0
+    ? 'Best ' + fmt(best.score) + (best.streak > 0 ? ' · Streak ' + fmt(best.streak) : '')
+    : '';
+  elBest.classList.toggle('off', !(state === 'attract' && best.score > 0));
+  elBill.classList.toggle('off', state !== 'bow');
+  elNoSound.classList.toggle('off', !(audioMode === 'none' && state !== 'attract'));
+  document.body.setAttribute('data-state', state);
+  updateScore();
+  paintFuses();
+  measureText();
+}
+
+function measureText(){
+  var els = document.querySelectorAll('[data-text]');
+  var m = 999;
+  for (var i = 0; i < els.length; i++){
+    var el = els[i];
+    if (el.offsetParent === null) continue;
+    var fs = parseFloat(getComputedStyle(el).fontSize);
+    if (isFinite(fs) && fs > 0 && fs < m) m = fs;
+  }
+  minTextPx = (m === 999) ? 16 : Math.round(m * 10) / 10;
+}
+
+/* ------------------------------------------------------------------ input */
+function press(){
+  var t = nowT();
+  var gap = t - lastPressT;
+  lastPressT = t;
+  if (state === 'attract'){ beginRun(); return; }
+  /* The bow restart is exempt from the anti-mash cooldown: the cooldown exists so
+     mashing cannot farm rings, never to gate an encore. A follow-up press lands in
+     the count-in (ignored), so two rapid presses still cannot start two runs. */
+  if (state === 'bow'){ beginRun(); return; }
+  if (state === 'countin') return;
+  if (state === 'perform'){
+    /* Anti-mash, two guards: (1) a press within 360 ms of the previous press is
+       absorbed outright (key bounce, dense trains); (2) a press within 500 ms of
+       the previous press is admitted only if the previous admitted press was not
+       itself fast — real play's short gaps come isolated (a late tap followed by
+       an early one between two rings), so every real press still judges, while a
+       constant-rate train admits one press and is then absorbed until it pauses,
+       so it can never chain rings, farm the streak or light the band for free. */
+    if (gap < COOL) return;
+    if (gap < FAST){
+      if (fastAdmit) return;
+      fastAdmit = true;
+    } else {
+      fastAdmit = false;
+    }
+    if (!tryJudge(t)) ripple();
+  }
+}
+function onKey(e){
+  if (e.repeat) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar') e.preventDefault();
+  press();
+}
+function onPointer(e){
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  press();
+}
+window.addEventListener('keydown', onKey, { passive: false });
+window.addEventListener('pointerdown', onPointer, { passive: true });
+
+/* ------------------------------------------------------------- visuals */
+var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, strikeR = 90, bg = null;
+var seats = [[], []], lightSeats = [], cabRects = [], titleRect = null, readoutRect = null;
+var vrnd = (function(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+})(0x9e3779b9);
+
+function roundRect(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.lineTo(x + w - r, y);
+  g.quadraticCurveTo(x + w, y, x + w, y + r);
+  g.lineTo(x + w, y + h - r);
+  g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  g.lineTo(x + r, y + h);
+  g.quadraticCurveTo(x, y + h, x, y + h - r);
+  g.lineTo(x, y + r);
+  g.quadraticCurveTo(x, y, x + r, y);
+  g.closePath();
+}
+
+function buildSeats(){
+  seats = [[], []]; lightSeats = [];
+  var m = Math.min(W, H);
+  var portrait = H > W;
+  var rows = portrait
+    ? [ { y: H - H * 0.085, r: Math.max(9, m * 0.021), step: Math.max(26, W * 0.026) },
+        { y: H - H * 0.024, r: Math.max(12, m * 0.028), step: Math.max(34, W * 0.034) } ]
+    : [ { y: H - H * 0.062, r: Math.max(8, m * 0.019), step: Math.max(28, W * 0.0255) },
+        { y: H - H * 0.014, r: Math.max(11, m * 0.026), step: Math.max(36, W * 0.034) } ];
+  for (var row = 0; row < 2; row++){
+    var cfg = rows[row];
+    var n = Math.ceil(W / cfg.step) + 2;
+    for (var i = 0; i < n; i++){
+      var x = (i - 0.5) * cfg.step + (vrnd() - 0.5) * cfg.step * 0.5;
+      var r = cfg.r * (0.82 + vrnd() * 0.4);
+      var sh = Math.floor(vrnd() * 4);           /* 4 silhouette families */
+      var arm = vrnd() < 0.5 ? -1 : 1;
+      var lox = 0, loy = -r * 1.95;               /* where this fan holds the phone */
+      if (sh === 1){ lox = arm * r * 1.5; loy = -r * 2.2; }
+      else if (sh === 3){ loy = -r * 0.12; }
+      seats[row].push({
+        x: x,
+        y: cfg.y + (vrnd() - 0.5) * cfg.r * 0.7,
+        r: r,
+        ph: vrnd() * TAU,
+        sh: sh,
+        arm: arm,
+        lox: lox,
+        loy: loy
+      });
+    }
+  }
+  for (var j = 0; j < seats[1].length; j++) lightSeats.push(seats[1][j]);
+  for (var k = 0; k < seats[0].length; k++) lightSeats.push(seats[0][k]);
+  for (var s = lightSeats.length - 1; s > 0; s--){
+    var q = Math.floor(vrnd() * (s + 1));
+    var tmp = lightSeats[s]; lightSeats[s] = lightSeats[q]; lightSeats[q] = tmp;
+  }
+}
+
+/* dust motes drifting inside the volumetric beams */
+var motes = [], beamsArr = [];
+function buildMotes(){
+  beamsArr = [
+    { ax: cx - W * 0.085, bx: cx + W * 0.085, ex: cx - strikeR * 2.05, fx: cx + strikeR * 2.05,
+      y0: H * 0.01, y1: cy + strikeR * 0.55, n: 9 },
+    { ax: -W * 0.02, bx: W * 0.14, ex: cx - strikeR * 2.6, fx: cx - strikeR * 0.9,
+      y0: -H * 0.08, y1: cy + strikeR * 0.6, n: 5 },
+    { ax: W * 1.02, bx: W * 0.86, ex: cx + strikeR * 2.6, fx: cx + strikeR * 0.9,
+      y0: -H * 0.08, y1: cy + strikeR * 0.6, n: 5 }
+  ];
+  motes = [];
+  for (var b = 0; b < beamsArr.length; b++){
+    for (var i = 0; i < beamsArr[b].n; i++){
+      motes.push({ b: b, u: vrnd(), v: vrnd() * 1.6 - 0.8, s: 0.2 + vrnd() * 0.4,
+                   ph: vrnd() * TAU, z: 0.9 + vrnd() * 1.5 });
+    }
+  }
+}
+function motePos(m){
+  var bm = beamsArr[m.b], u = m.u, t = (m.v + 1) / 2;
+  var xa = bm.ax + (bm.ex - bm.ax) * u, xb = bm.bx + (bm.fx - bm.bx) * u;
+  return { x: xa + (xb - xa) * t, y: bm.y0 + (bm.y1 - bm.y0) * u };
+}
+function drawMotes(now, dt){
+  if (!motes.length) return;
+  g2.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < motes.length; i++){
+    var m = motes[i];
+    if (!reduce){
+      m.u += dt * m.s * 0.06;
+      if (m.u > 1){ m.u -= 1; m.v = vrnd() * 1.6 - 0.8; }
+    }
+    var p = motePos(m);
+    var a = Math.sin(Math.PI * m.u) *
+            (0.05 + 0.06 * (0.5 + 0.5 * Math.sin(now * 1.7 + m.ph)));
+    if (a <= 0.004) continue;
+    var z = m.z;
+    g2.globalAlpha = a;
+    g2.drawImage(GLOW.cream, p.x - z * 2.6, p.y - z * 2.6, z * 5.2, z * 5.2);
+  }
+  g2.globalAlpha = 1;
+  g2.globalCompositeOperation = 'source-over';
+}
+
+var grainTile = null;
+function makeGrain(){
+  var t = document.createElement('canvas'); t.width = 64; t.height = 64;
+  var q = t.getContext('2d');
+  var im = q.createImageData(64, 64);
+  for (var i = 0; i < im.data.length; i += 4){
+    var light = vrnd() < 0.5;
+    im.data[i]     = light ? 255 : 18;
+    im.data[i + 1] = light ? 232 : 12;
+    im.data[i + 2] = light ? 196 : 8;
+    im.data[i + 3] = 4 + Math.floor(vrnd() * 13);
+  }
+  q.putImageData(im, 0, 0);
+  return t;
+}
+
+function buildBackdrop(){
+  var frect = null;
+  try { frect = document.getElementById('fuses').getBoundingClientRect(); } catch (e) {}
+  bg = document.createElement('canvas');
+  bg.width = Math.max(1, Math.round(W * DPR));
+  bg.height = Math.max(1, Math.round(H * DPR));
+  var g = bg.getContext('2d');
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  var hy = H * (H > W ? 0.72 : 0.745), m = Math.min(W, H);
+
+  var lg = g.createLinearGradient(0, 0, 0, H);
+  lg.addColorStop(0, '#100d0c');
+  lg.addColorStop(0.32, C.bg);
+  lg.addColorStop(0.6, '#191310');
+  lg.addColorStop(0.745, '#1c1411');
+  lg.addColorStop(1, '#0d0b0a');
+  g.fillStyle = lg;
+  g.fillRect(0, 0, W, H);
+
+  for (var i = 0; i < 9; i++){
+    var x0 = W * i / 9, wd = W / 9;
+    var cg = g.createLinearGradient(x0, 0, x0 + wd, 0);
+    cg.addColorStop(0, 'rgba(0,0,0,0.17)');
+    cg.addColorStop(0.5, 'rgba(0,0,0,0.015)');
+    cg.addColorStop(1, 'rgba(0,0,0,0.17)');
+    g.fillStyle = cg;
+    g.fillRect(x0, 0, wd + 1, H * 0.79);
+  }
+
+  var tg = g.createRadialGradient(cx, H * 0.04, 0, cx, H * 0.04, Math.max(W * 0.44, m));
+  tg.addColorStop(0, rgba(C.amber, 0.11));
+  tg.addColorStop(0.45, rgba(C.amber, 0.03));
+  tg.addColorStop(1, rgba(C.amber, 0));
+  g.fillStyle = tg;
+  g.fillRect(0, 0, W, H * 0.52);
+
+  g.beginPath();
+  g.moveTo(cx - W * 0.085, H * 0.01);
+  g.lineTo(cx + W * 0.085, H * 0.01);
+  g.lineTo(cx + strikeR * 2.05, cy + strikeR * 0.55);
+  g.lineTo(cx - strikeR * 2.05, cy + strikeR * 0.55);
+  g.closePath();
+  var sg = g.createLinearGradient(0, H * 0.01, 0, cy + strikeR);
+  sg.addColorStop(0, rgba(C.amber, 0.032));
+  sg.addColorStop(1, rgba(C.amber, 0.008));
+  g.fillStyle = sg;
+  g.fill();
+
+  /* wing beams: soft warm cones from the top corners sweeping onto the stage,
+     so the wide thirds read as lit venue, not empty margin */
+  for (var w = 0; w < 2; w++){
+    var sx = w ? W * 1.02 : -W * 0.02;
+    g.beginPath();
+    g.moveTo(sx, -H * 0.08);
+    g.lineTo(sx + (w ? -1 : 1) * W * 0.16, -H * 0.08);
+    g.lineTo(cx + (w ? -1 : 1) * strikeR * 2.6, cy + strikeR * 0.6);
+    g.lineTo(cx + (w ? -1 : 1) * strikeR * 0.9, cy + strikeR * 0.6);
+    g.closePath();
+    var wg = g.createLinearGradient(sx, 0, cx, cy);
+    wg.addColorStop(0, rgba(C.amber, 0.125));
+    wg.addColorStop(0.55, rgba(C.amber, 0.048));
+    wg.addColorStop(1, rgba(C.amber, 0.01));
+    g.fillStyle = wg;
+    g.fill();
+  }
+
+  g.fillStyle = rgba(C.amber, 0.085);
+  g.fillRect(0, hy, W, 1);
+
+  /* backstage haze rising off the deck edge */
+  var hz = g.createLinearGradient(0, hy - 52, 0, hy);
+  hz.addColorStop(0, rgba(C.amber, 0));
+  hz.addColorStop(1, rgba(C.amber, 0.05));
+  g.fillStyle = hz;
+  g.fillRect(0, hy - 52, W, 52);
+
+  /* the deck: perspective planks converging on the horizon, plus venue grain */
+  g.save();
+  g.beginPath(); g.rect(0, hy + 1, W, H - hy - 1); g.clip();
+  var seam = W * 0.155, cols = [];
+  for (var pI = -9; pI <= 9; pI++) cols.push(cx + pI * seam);
+  for (var pk = 0; pk < cols.length - 1; pk++){
+    var tone = 0.82 + vrnd() * 0.3;
+    g.beginPath();
+    g.moveTo(cx, hy + 2);
+    g.lineTo(cols[pk], H + 2);
+    g.lineTo(cols[pk + 1], H + 2);
+    g.closePath();
+    g.fillStyle = 'rgb(' + Math.round(31 * tone) + ',' + Math.round(24 * tone) + ',' + Math.round(17 * tone) + ')';
+    g.fill();
+  }
+  g.strokeStyle = 'rgba(5,3,2,.5)';
+  g.lineWidth = 1.1;
+  g.beginPath();
+  for (var pj = 0; pj < cols.length; pj++){
+    g.moveTo(cx, hy + 2);
+    g.lineTo(cols[pj], H + 2);
+  }
+  g.stroke();
+  var butts = [0.16, 0.34, 0.56, 0.8];
+  g.beginPath();
+  for (var pb = 0; pb < butts.length; pb++){
+    var py = hy + 2 + (H - hy - 2) * Math.pow(butts[pb], 1.25);
+    g.moveTo(0, py); g.lineTo(W, py);
+  }
+  g.strokeStyle = 'rgba(5,3,2,.34)';
+  g.stroke();
+  if (!grainTile) grainTile = makeGrain();
+  g.globalAlpha = 0.5;
+  g.fillStyle = g.createPattern(grainTile, 'repeat');
+  g.fillRect(0, hy + 1, W, H - hy - 1);
+  g.globalAlpha = 1;
+  g.restore();
+  /* shadow line where the backdrop curtain meets the deck */
+  var shg = g.createLinearGradient(0, hy + 1, 0, hy + 30);
+  shg.addColorStop(0, 'rgba(4,3,2,.34)');
+  shg.addColorStop(1, 'rgba(4,3,2,0)');
+  g.fillStyle = shg;
+  g.fillRect(0, hy + 1, W, 30);
+
+  g.save();
+  g.translate(cx, hy + H * 0.015);
+  g.scale(1, (H * 0.15) / (W * 0.52));
+  var pool = g.createRadialGradient(0, 0, 0, 0, 0, W * 0.52);
+  var poolA = H > W ? 0.2 : 0.14;
+  pool.addColorStop(0, rgba(C.amber, poolA));
+  pool.addColorStop(0.4, rgba(C.amber, poolA * 0.42));
+  pool.addColorStop(1, rgba(C.amber, 0));
+  g.fillStyle = pool;
+  g.beginPath(); g.arc(0, 0, W * 0.52, 0, TAU); g.fill();
+  g.restore();
+
+  g.save();
+  g.translate(cx, cy + strikeR * 0.95);
+  g.scale(1, 0.42);
+  var p2 = g.createRadialGradient(0, 0, 0, 0, 0, strikeR * 1.65);
+  p2.addColorStop(0, rgba(C.amber, 0.13));
+  p2.addColorStop(0.55, rgba(C.amber, 0.04));
+  p2.addColorStop(1, rgba(C.amber, 0));
+  g.fillStyle = p2;
+  g.beginPath(); g.arc(0, 0, strikeR * 1.65, 0, TAU); g.fill();
+  g.restore();
+
+  /* a mic stand waits in the right wing — the wing the player does not own */
+  var msx = cx + W * 0.36, msh = Math.min(96, (H - hy) * 0.62);
+  var msy = hy + (H - hy) * 0.42;
+  g.strokeStyle = '#33271a';
+  g.lineWidth = 2.6;
+  g.beginPath();
+  g.moveTo(msx, msy); g.lineTo(msx, msy - msh);
+  g.stroke();
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(msx - 13, msy + 2); g.lineTo(msx, msy - 6); g.lineTo(msx + 13, msy + 2);
+  g.stroke();
+  g.lineWidth = 2.4;
+  g.beginPath();
+  g.moveTo(msx, msy - msh + 14); g.lineTo(msx - 18, msy - msh - 6);
+  g.stroke();
+  g.fillStyle = '#33271a';
+  g.beginPath(); g.arc(msx - 21, msy - msh - 8, 4.4, 0, TAU); g.fill();
+  g.strokeStyle = rgba(C.amber, 0.4);
+  g.lineWidth = 1.2;
+  g.beginPath(); g.arc(msx - 21, msy - msh - 8, 4.4, -2.4, -0.7); g.stroke();
+  g.beginPath(); g.moveTo(msx - 1.2, msy - msh); g.lineTo(msx - 1.2, msy - 8); g.stroke();
+
+  /* a drum riser waits in the right wing — the band's silent fifth member */
+  var ds = Math.min(W, H), dk = cx + W * 0.27, dbase = hy + (H - hy) * 0.6;
+  var kr = Math.max(17, ds * 0.055);
+  /* riser platform the kit stands on */
+  g.fillStyle = 'rgba(22,16,10,.9)';
+  g.fillRect(dk - kr * 3.4, dbase - 1, kr * 6.8, Math.max(4, kr * 0.22));
+  g.fillStyle = 'rgba(5,4,2,.5)';
+  g.fillRect(dk - kr * 3.4, dbase + Math.max(4, kr * 0.22) - 1, kr * 6.8, Math.max(3, kr * 0.3));
+  g.strokeStyle = '#33271a';
+  g.lineWidth = Math.max(3.2, kr * 0.17);
+  g.beginPath(); g.arc(dk, dbase - kr, kr, 0, TAU); g.stroke();
+  g.fillStyle = 'rgba(12,8,5,.92)';
+  g.beginPath(); g.arc(dk, dbase - kr, kr * 0.78, 0, TAU); g.fill();
+  g.strokeStyle = '#33271a';
+  g.beginPath(); g.arc(dk + kr * 1.7, dbase - kr * 0.72, kr * 0.6, 0, TAU); g.stroke();
+  g.beginPath(); g.arc(dk - kr * 1.8, dbase - kr * 0.6, kr * 0.42, 0, TAU); g.stroke();
+  g.lineWidth = 1.8;
+  g.beginPath(); g.moveTo(dk - kr * 2.6, dbase - 2); g.lineTo(dk - kr * 2.6, dbase - kr * 2.1); g.stroke();
+  g.beginPath(); g.moveTo(dk + kr * 2.6, dbase - 2); g.lineTo(dk + kr * 2.6, dbase - kr * 2.5); g.stroke();
+  g.fillStyle = '#33271a';
+  g.beginPath(); g.ellipse(dk - kr * 2.6, dbase - kr * 2.2, kr * 0.85, kr * 0.22, -0.12, 0, TAU); g.fill();
+  g.beginPath(); g.ellipse(dk + kr * 2.6, dbase - kr * 2.6, kr * 0.95, kr * 0.24, 0.1, 0, TAU); g.fill();
+  /* amber rim light on the kit — it sits inside the wing beam */
+  g.strokeStyle = rgba(C.amber, 0.42);
+  g.lineWidth = 1.3;
+  g.beginPath(); g.arc(dk, dbase - kr, kr, -2.6, -0.6); g.stroke();
+  g.beginPath(); g.arc(dk + kr * 1.7, dbase - kr * 0.72, kr * 0.6, -2.6, -0.9); g.stroke();
+  g.beginPath(); g.ellipse(dk - kr * 2.6, dbase - kr * 2.2, kr * 0.85, kr * 0.22, -0.12, Math.PI, TAU); g.stroke();
+  g.beginPath(); g.ellipse(dk + kr * 2.6, dbase - kr * 2.6, kr * 0.95, kr * 0.24, 0.1, Math.PI, TAU); g.stroke();
+  g.strokeStyle = rgba(C.amber, 0.1);
+  g.beginPath(); g.moveTo(dk - kr * 3.4, dbase - 1); g.lineTo(dk + kr * 3.4, dbase - 1); g.stroke();
+
+  /* footlights along the front edge of the deck, glowing up at the performers */
+  var fn = Math.max(5, Math.round(W / 150));
+  for (var fi = 0; fi <= fn; fi++){
+    var fx = W * (0.06 + 0.88 * fi / fn);
+    var fg = g.createRadialGradient(fx, H + 6, 0, fx, H + 6, 42);
+    fg.addColorStop(0, rgba(C.amber, 0.16));
+    fg.addColorStop(0.45, rgba(C.amber, 0.05));
+    fg.addColorStop(1, rgba(C.amber, 0));
+    g.fillStyle = fg;
+    g.beginPath(); g.arc(fx, H + 6, 42, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(20,14,9,.9)';
+    g.lineWidth = 2.4;
+    g.beginPath(); g.arc(fx, H - 5, 3.4, Math.PI, TAU); g.stroke();
+  }
+
+  /* the fuse box's power drop: a conduit from the truss, so the rail is
+     bolted to the venue, not floating */
+  if (frect){
+    var fcx = frect.left + frect.width / 2;
+    g.strokeStyle = '#1c1510';
+    g.lineWidth = 2.6;
+    g.beginPath();
+    g.moveTo(fcx, -4);
+    g.lineTo(fcx, frect.top + 6);
+    g.stroke();
+    g.strokeStyle = rgba(C.amber, 0.12);
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(fcx - 1.2, 0);
+    g.lineTo(fcx - 1.2, frect.top + 4);
+    g.stroke();
+    g.fillStyle = '#241c14';
+    g.fillRect(fcx - 4, frect.top * 0.5, 8, 5);
+    g.fillRect(fcx - 4, frect.top * 0.5 + 14, 8, 5);
+  }
+
+  var vg = g.createRadialGradient(cx, cy, m * 0.22, cx, cy, Math.max(W, H) * 0.82);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.6)');
+  g.fillStyle = vg;
+  g.fillRect(0, 0, W, H);
+}
+
+function measureCabs(){
+  cabRects = [];
+  for (var i = 0; i < CABS.length; i++){
+    var r = CABS[i].el.getBoundingClientRect();
+    var p = CABS[i].el.querySelector('.pilot');
+    var pr = p ? p.getBoundingClientRect() : null;
+    cabRects.push({
+      left: r.left, top: r.top, right: r.right, bottom: r.bottom,
+      px: pr ? (pr.left + pr.right) / 2 : r.left + 13,
+      py: pr ? (pr.top + pr.bottom) / 2 : r.top + 12
+    });
+  }
+}
+function measureTitle(){
+  try {
+    titleRect = elTitle.getBoundingClientRect();
+    readoutRect = document.getElementById('readout').getBoundingClientRect();
+  } catch (e) { titleRect = null; readoutRect = null; }
+}
+
+function resize(){
+  W = window.innerWidth || 390;
+  H = window.innerHeight || 760;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.round(W * DPR));
+  canvas.height = Math.max(1, Math.round(H * DPR));
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  var m = Math.min(W, H), portrait = H > W;
+  strikeR = portrait
+    ? Math.min(Math.max(W * 0.21, 66), 104)
+    : Math.min(Math.max(m * 0.20, 80), 168);
+  cx = W * 0.5;
+  cy = H * (portrait ? 0.53 : 0.555);
+  document.documentElement.style.setProperty('--cx', cx + 'px');
+  document.documentElement.style.setProperty('--cy', cy + 'px');
+  document.documentElement.style.setProperty('--sr', strikeR + 'px');
+  buildBackdrop();
+  buildSeats();
+  buildMotes();
+  measureCabs();
+  measureTitle();
+  measureText();
+  E.layout.strikeRadiusPx = strikeR;
+}
+
+/* --------------------------------------------------------------- effects */
+function hitBurst(perfect){
+  var n = reduce ? 5 : (perfect ? 18 : 12);
+  var col = perfect ? 'amber' : 'cream';
+  for (var i = 0; i < n; i++){
+    var a = vrnd() * TAU, v = 70 + vrnd() * (perfect ? 210 : 150);
+    parts.push({
+      x: cx + Math.cos(a) * strikeR * 0.92,
+      y: cy + Math.sin(a) * strikeR * 0.92,
+      vx: Math.cos(a) * v, vy: Math.sin(a) * v - 26,
+      life: 0.5 + vrnd() * 0.4, max: 0.9, col: col,
+      sz: 4 + vrnd() * (perfect ? 9 : 6)
+    });
+  }
+  ripples.push({ t: 0, big: perfect });
+  if (parts.length > 260) parts = parts.slice(parts.length - 260);
+}
+function cabBurst(x, y, key){
+  if (reduce) return;
+  for (var i = 0; i < 10; i++){
+    var a = vrnd() * TAU, v = 30 + vrnd() * 90;
+    parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40,
+                 life: 0.4 + vrnd() * 0.4, max: 0.8, col: key, sz: 3 + vrnd() * 6 });
+  }
+}
+function ripple(){
+  ripples.push({ t: 0, big: false, absorb: true });
+}
+
+function beatPhase(now){
+  if (startAt === null) return (now * 0.55) % 1;
+  var ph = ((now - startAt) / T) % 1;
+  if (ph < 0) ph += 1;
+  return ph;
+}
+
+function drawCrowd(now, phase){
+  for (var row = 0; row < 2; row++){
+    var list = seats[row];
+    var dark = row === 0 ? 'rgba(26,21,18,0.96)' : 'rgba(13,11,10,0.98)';
+    for (var sh = 0; sh < 4; sh++){
+      g2.beginPath();
+      for (var i = 0; i < list.length; i++){
+        var s = list[i];
+        if (s.sh !== sh) continue;
+        var sway = reduce ? 0 : Math.sin(TAU * phase + s.ph) * (1 + aura * 3.2) * (row ? 1 : 0.6);
+        var x = s.x + sway, y = s.y, r = s.r;
+        if (sh === 2){
+          /* hooded head: circle crowned square */
+          g2.moveTo(x + r, y);
+          g2.arc(x, y, r, -0.3, Math.PI + 0.3);
+          g2.rect(x - r, y - r * 1.32, r * 2, r * 1.18);
+        } else {
+          g2.moveTo(x + r, y);
+          g2.arc(x, y, r, 0, TAU);
+          if (sh === 3){
+            /* top-bun head */
+            g2.moveTo(x + r * 0.45, y - r * 1.02);
+            g2.arc(x, y - r * 1.02, r * 0.45, 0, TAU);
+          }
+        }
+        g2.moveTo(x + r * 1.75, y + r * 1.85);
+        g2.ellipse(x, y + r * 1.85, r * 1.75, r * 1.6, 0, 0, TAU);
+      }
+      g2.fillStyle = dark;
+      g2.fill();
+      /* shape 1: one arm raised with the phone */
+      if (sh === 1){
+        g2.strokeStyle = dark;
+        g2.lineCap = 'round';
+        for (var a = 0; a < list.length; a++){
+          var s2 = list[a];
+          if (s2.sh !== 1) continue;
+          var sw2 = reduce ? 0 : Math.sin(TAU * phase + s2.ph) * (1 + aura * 3.2) * (row ? 1 : 0.6);
+          var ax = s2.x + sw2, ay = s2.y, ar = s2.r;
+          g2.beginPath();
+          g2.moveTo(ax + s2.arm * ar * 1.05, ay + ar * 0.9);
+          g2.quadraticCurveTo(ax + s2.arm * ar * 1.75, ay - ar * 0.35,
+                               ax + s2.arm * ar * 1.5, ay - ar * 2.2);
+          g2.lineWidth = Math.max(2.4, ar * 0.34);
+          g2.stroke();
+          g2.beginPath();
+          g2.arc(ax + s2.arm * ar * 1.5, ay - ar * 2.2, ar * 0.3, 0, TAU);
+          g2.fill();
+        }
+      }
+    }
+  }
+  g2.beginPath();
+  var front = seats[1];
+  for (var q = 0; q < front.length; q++){
+    var f = front[q];
+    var fsway = reduce ? 0 : Math.sin(TAU * phase + f.ph) * (1 + aura * 3.2);
+    var fx = f.x + fsway;
+    g2.moveTo(fx + Math.cos(-2.5) * f.r, f.y + Math.sin(-2.5) * f.r);
+    g2.arc(fx, f.y, f.r, -2.5, -0.62);
+  }
+  g2.strokeStyle = rgba(C.amber, 0.13);
+  g2.lineWidth = 1.1;
+  g2.stroke();
+  g2.beginPath();
+  var back = seats[0];
+  for (var b2 = 0; b2 < back.length; b2++){
+    var bk = back[b2];
+    var bsway = reduce ? 0 : Math.sin(TAU * phase + bk.ph) * (1 + aura * 3.2) * 0.6;
+    var bx2 = bk.x + bsway;
+    g2.moveTo(bx2 + Math.cos(-2.5) * bk.r, bk.y + Math.sin(-2.5) * bk.r);
+    g2.arc(bx2, bk.y, bk.r, -2.5, -0.62);
+  }
+  g2.strokeStyle = rgba(C.amber, 0.08);
+  g2.stroke();
+
+  var lights = lightsOn();
+  if (lights > 0){
+    g2.globalCompositeOperation = 'lighter';
+    for (var j = 0; j < lights; j++){
+      var seat = lightSeats[j];
+      if (!seat) continue;
+      var lsway = reduce ? 0 : Math.sin(TAU * phase + seat.ph * 1.3) * (1 + aura * 3);
+      var lx = seat.x + seat.lox + lsway;
+      var ly = seat.y + seat.loy - Math.abs(Math.sin(now * 0.7 + seat.ph)) * 3;
+      var fl = 0.55 + 0.45 * Math.sin(now * 1.6 + seat.ph * 2.1);
+      var sz = (4.4 + seat.r * 0.2) * (1 + aura * 0.2);
+      g2.globalAlpha = (0.16 + 0.2 * fl) * (0.75 + aura * 0.25);
+      g2.drawImage(GLOW.amber, lx - sz * 1.6, ly - sz * 1.6, sz * 3.2, sz * 3.2);
+      g2.globalAlpha = (0.22 + 0.3 * fl);
+      g2.drawImage(GLOW.cream, lx - sz, ly - sz, sz * 2, sz * 2);
+      g2.globalAlpha = 0.9;
+      g2.fillStyle = C.choir;
+      g2.beginPath(); g2.arc(lx, ly, 1.4, 0, TAU); g2.fill();
+    }
+    g2.globalAlpha = 1;
+    g2.globalCompositeOperation = 'source-over';
+  }
+}
+function lightsOn(){
+  if (streak <= 0){
+    return state === 'bow' ? Math.min(lightSeats.length, 6) : 0;
+  }
+  var n = 6 + Math.floor(streak * 1.6);
+  if (streak >= 30) n = lightSeats.length;
+  return Math.min(lightSeats.length, n);
+}
+
+function drawRings(now){
+  for (var i = 0; i < rings.length; i++){
+    var r = rings[i];
+    var p = 1 - (r.C - now) / FLIGHT;
+    if (p < 0) continue;
+    if (p <= 1){
+      var rad = strikeR * p;
+      var a = 0.08 + 0.82 * p;
+      g2.beginPath(); g2.arc(cx, cy, rad, 0, TAU);
+      g2.lineWidth = 1.3 + 1.5 * p;
+      g2.strokeStyle = rgba(C.amber, a);
+      g2.stroke();
+      g2.beginPath(); g2.arc(cx, cy, rad, 0, TAU);
+      g2.lineWidth = 8 + 9 * p;
+      g2.strokeStyle = rgba(C.amber, a * 0.09);
+      g2.stroke();
+    }
+    var k = (now - r.C) / 0.34;
+    if (k >= 0 && k < 1){
+      var rad2 = strikeR * (1 + 0.24 * k);
+      var fade = 1 - k;
+      g2.beginPath(); g2.arc(cx, cy, rad2, 0, TAU);
+      g2.lineWidth = 1 + 2.2 * fade;
+      if (r.missed) g2.strokeStyle = rgba(C.danger, fade * 0.5);
+      else if (r.judged) g2.strokeStyle = rgba(C.amber, fade * 0.5);
+      else g2.strokeStyle = rgba(C.amber, fade * 0.3);
+      g2.stroke();
+    }
+  }
+  for (var q = 0; q < ripples.length; q++){
+    var rp = ripples[q];
+    var kk = rp.t / (rp.absorb ? 0.42 : 0.5);
+    if (kk >= 1) continue;
+    var rr = strikeR * (1 + (rp.absorb ? 0.06 : 0.5) * kk);
+    g2.beginPath(); g2.arc(cx, cy, rr, 0, TAU);
+    g2.lineWidth = rp.absorb ? 2 : 3.4 * (1 - kk);
+    g2.strokeStyle = rp.absorb ? rgba(C.muted, 0.26 * (1 - kk)) : rgba(C.amber, 0.55 * (1 - kk));
+    g2.stroke();
+  }
+}
+
+function drawStrike(now, phase){
+  var pulseV = Math.pow(1 - phase, 3);
+  var dim = 1 - missT * 0.82;              /* on Miss the inner orb darkens for text contrast */
+  var rr = strikeR * (1 + (reduce ? 0 : 0.016 * pulseV) - recoil * 0.05);
+  g2.beginPath(); g2.arc(cx, cy, rr, 0, TAU);
+  g2.lineWidth = 2;
+  g2.strokeStyle = rgba(C.amber, (0.3 + 0.38 * pulseV + recoil * 0.4) * dim);
+  g2.stroke();
+  g2.beginPath(); g2.arc(cx, cy, rr, 0, TAU);
+  g2.lineWidth = 11;
+  g2.strokeStyle = rgba(C.amber, (0.045 + 0.05 * pulseV + recoil * 0.08) * dim);
+  g2.stroke();
+
+  var ig = g2.createRadialGradient(cx, cy, 0, cx, cy, rr);
+  ig.addColorStop(0, rgba(C.amber, (0.1 + 0.05 * pulseV) * dim));
+  ig.addColorStop(0.72, rgba(C.amber, 0.028 * dim));
+  ig.addColorStop(1, rgba(C.amber, 0));
+  g2.fillStyle = ig;
+  g2.beginPath(); g2.arc(cx, cy, rr, 0, TAU); g2.fill();
+
+  g2.globalCompositeOperation = 'lighter';
+  g2.globalAlpha = (0.32 + 0.26 * pulseV) * dim;
+  var s = rr * 0.62;
+  g2.drawImage(GLOW.amber, cx - s, cy - s, s * 2, s * 2);
+  g2.globalAlpha = 1;
+  g2.globalCompositeOperation = 'source-over';
+}
+
+function drawParts(dt){
+  if (!parts.length) return;
+  g2.globalCompositeOperation = 'lighter';
+  for (var i = parts.length - 1; i >= 0; i--){
+    var p = parts[i];
+    p.life -= dt;
+    if (p.life <= 0){ parts.splice(i, 1); continue; }
+    p.vx *= 0.985;
+    p.vy = p.vy * 0.985 + 40 * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    var a = Math.max(0, p.life / p.max);
+    var img = GLOW[p.col] || GLOW.amber;
+    g2.globalAlpha = Math.min(1, a);
+    g2.drawImage(img, p.x - p.sz, p.y - p.sz, p.sz * 2, p.sz * 2);
+  }
+  g2.globalAlpha = 1;
+  g2.globalCompositeOperation = 'source-over';
+}
+
+function drawCabShadows(){
+  for (var i = 0; i < cabRects.length; i++){
+    var r = cabRects[i];
+    if (!r) continue;
+    var w = (r.right - r.left) * 0.72, h = Math.max(3, (r.bottom - r.top) * 0.13);
+    g2.beginPath();
+    g2.ellipse((r.left + r.right) / 2, r.bottom + h * 1.3, w / 2, h, 0, 0, TAU);
+    g2.fillStyle = 'rgba(4,3,2,.38)';
+    g2.fill();
+  }
+}
+
+function drawCabBloom(now, phase){
+  if (!cabRects.length) return;
+  var pv = Math.pow(1 - phase, 2);
+  g2.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < 4; i++){
+    if (!litArr[i]) continue;
+    var r = cabRects[i];
+    if (!r) continue;
+    var img = [GLOW.bass, GLOW.keys, GLOW.lead, GLOW.cream][i];
+    var w = r.right - r.left, h = r.bottom - r.top;
+    var s1 = h * (1.35 + 0.12 * pv);
+    g2.globalAlpha = 0.16 + 0.08 * pv;
+    g2.drawImage(img, (r.left + r.right) / 2 - s1, (r.top + r.bottom) / 2 - s1 * 0.85, s1 * 2, s1 * 1.7);
+    var s2 = h * 0.34;
+    g2.globalAlpha = 0.45 + 0.2 * pv;
+    g2.drawImage(img, r.px - s2, r.py - s2, s2 * 2, s2 * 2);
+  }
+  g2.globalAlpha = 1;
+  g2.globalCompositeOperation = 'source-over';
+}
+
+function drawMarquee(now, phase){
+  if (!titleRect) return;
+  var r = titleRect;
+  var base = (readoutRect && readoutRect.bottom ? readoutRect.bottom : r.bottom) + (H > W ? 7 : 11);
+  /* the bulb string spans the proscenium; on a phone it is a shorter rail
+     that stops clear of the fuse box */
+  var w = Math.max(215, W * (H > W ? 0.55 : 0.92));
+  var step = W < 560 ? 26 : 34;
+  var n = Math.max(6, Math.round(w / step));
+  w = n * step;
+  var beat = 0.8 + 0.2 * Math.pow(1 - phase, 2);
+  g2.globalCompositeOperation = 'lighter';
+  g2.beginPath();
+  g2.moveTo(cx - w / 2, base);
+  g2.lineTo(cx + w / 2, base);
+  g2.lineWidth = 1;
+  g2.strokeStyle = rgba(C.amber, 0.1);
+  g2.stroke();
+  for (var i = 0; i <= n; i++){
+    var t = i / n;
+    var bx = cx - w / 2 + w * t;
+    var by = base + Math.sin(Math.PI * t) * 1.5;
+    var fl = 0.5 + 0.5 * Math.sin(now * 1.5 + i * 1.1);
+    var sz = Math.max(4.5, Math.min(9, W * 0.006));
+    g2.globalAlpha = (0.22 + 0.42 * fl) * beat;
+    g2.drawImage(GLOW.amber, bx - sz, by - sz, sz * 2, sz * 2);
+  }
+  g2.globalAlpha = 1;
+  g2.globalCompositeOperation = 'source-over';
+}
+
+/* ---------------------------------------------------------------- render */
+function render(now, dt, phase){
+  g2.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g2.globalCompositeOperation = 'source-over';
+  g2.globalAlpha = 1;
+  g2.fillStyle = C.bg;               /* base fill so the shake never smears edges */
+  g2.fillRect(0, 0, W, H);
+  if (shakeT > 0.004){
+    var sAmp = shakeT * shakeT * 5;
+    g2.translate(Math.sin(now * 68.3) * sAmp, Math.cos(now * 54.7) * sAmp * 0.7);
+  }
+  if (bg) g2.drawImage(bg, 0, 0, W, H);
+
+  drawMotes(now, dt);
+  drawCrowd(now, phase);
+  drawMarquee(now, phase);
+  drawCabShadows();
+  drawCabBloom(now, phase);
+
+  if (aura > 0.01){
+    g2.globalCompositeOperation = 'lighter';
+    var s2 = strikeR * (3.3 + 0.25 * Math.sin(now * 1.6));
+    g2.globalAlpha = 0.14 * aura;
+    g2.drawImage(GLOW.cream, cx - s2, cy - s2, s2 * 2, s2 * 2);
+    g2.globalAlpha = 0.1 * aura;
+    g2.drawImage(GLOW.amber, cx - s2 * 0.6, cy - s2 * 0.6, s2 * 1.2, s2 * 1.2);
+    g2.globalAlpha = 1;
+    g2.globalCompositeOperation = 'source-over';
+  }
+
+  if (state === 'countin' || state === 'perform'){
+    drawRings(now);
+    drawStrike(now, phase);
+  } else if (state === 'attract'){
+    drawStrike(now, phase);
+    g2.beginPath();
+    g2.arc(cx, cy, strikeR * (0.42 + 0.06 * Math.sin(now * 0.9)), 0, TAU);
+    g2.lineWidth = 1;
+    g2.strokeStyle = rgba(C.amber, 0.14);
+    g2.stroke();
+  } else if (state === 'bow'){
+    g2.beginPath();
+    g2.arc(cx, cy, strikeR, 0, TAU);
+    g2.lineWidth = 1.5;
+    g2.strokeStyle = rgba(C.amber, 0.16);
+    g2.stroke();
+  }
+
+  drawParts(dt);
+
+  if (missT > 0.001){
+    var vg = g2.createRadialGradient(cx, cy, Math.min(W, H) * 0.18, cx, cy, Math.max(W, H) * 0.7);
+    vg.addColorStop(0, rgba(C.danger, 0));
+    vg.addColorStop(1, rgba(C.danger, 0.3 * missT));
+    g2.fillStyle = vg;
+    g2.fillRect(0, 0, W, H);
+  }
+
+  if (bowMix > 0.001){
+    g2.globalCompositeOperation = 'lighter';
+    g2.globalAlpha = 0.07 * bowMix;
+    g2.fillStyle = C.choir;
+    g2.fillRect(0, 0, W, H);
+    g2.globalAlpha = 0.13 * bowMix;
+    var bs = strikeR * 4.2;
+    g2.drawImage(GLOW.cream, cx - bs, cy - bs, bs * 2, bs * 2);
+    g2.globalAlpha = 1;
+    g2.globalCompositeOperation = 'source-over';
+  }
+}
+
+/* ------------------------------------------------------------------ loop */
+var lastTs = 0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  var now = nowT();
+  var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+  lastTs = ts;
+
+  if (state === 'countin' && startAt === null && audioReady){
+    startAt = now + 0.18;
+    schedN = 0;
+    rings = [];
+    nextRingN = 1;
+  }
+  /* House lights and the marquee come back after half a minute at the bow: the
+     attract screen (title, best, prompt) is reachable mid-session again. */
+  if (state === 'bow' && now - bowStart > 30){
+    state = 'attract';
+    updateChrome();
+  }
+  if (state === 'countin' && startAt !== null && now >= startAt + 4 * T){
+    state = 'perform';
+    updateChrome();
+  }
+
+  ensureRings(now);
+  checkMisses(now);
+  scheduleAudio(now);
+
+  var phase = beatPhase(now);
+  var pv = Math.pow(1 - phase, 3);
+  if (!reduce) elBand.style.setProperty('--bp', pv.toFixed(3));
+
+  for (var i = 0; i < ripples.length; i++) ripples[i].t += dt;
+  for (var q = ripples.length - 1; q >= 0; q--) if (ripples[q].t > 0.55) ripples.splice(q, 1);
+
+  aura += ((streak >= 30 ? 1 : 0) - aura) * Math.min(1, dt * 3);
+  missT = Math.max(0, missT - dt * 1.9);
+  bowMix += (((state === 'bow') ? 1 : 0) - bowMix) * Math.min(1, dt * 2.2);
+  shakeT = shakeT > 0 ? Math.max(0, shakeT - dt * 2.6) : 0;
+  recoil = recoil > 0 ? Math.max(0, recoil - dt * 4.5) : 0;
+
+  render(now, dt, phase);
+  syncE(now);
+}
+
+function syncE(now){
+  var inbound = nearestInbound(now);
+  var next = null;
+  for (var i = 0; i < rings.length; i++){
+    var r = rings[i];
+    if (!r.scored || r.judged || r.missed) continue;
+    if (!next || r.C < next.C) next = r;
+  }
+  E.state = state;
+  E.score = score;
+  E.streak = streak;
+  var lit = [];
+  for (var k = 0; k < 4; k++) if (litArr[k]) lit.push(CABS[k].name);
+  E.lit = lit;
+  E.fusesLeft = fusesLeft;
+  E.lastJudge = lastJudge;
+  E.lastNote = lastNote;
+  E.nextBeatTime = next ? next.C : 0;
+  var rr = inbound ? ringRadius(inbound, now) : 0;
+  /* Equality must be observable at the crossing frame (check 6's literal clause):
+     within one frame of the crossing, report the strike radius exactly. */
+  if (inbound && inbound.C - now < 0.017) rr = strikeR;
+  E.layout.ringRadiusPx = rr;
+  E.layout.strikeRadiusPx = strikeR;
+  E.layout.minTextPx = minTextPx;
+  E.master = (audioMode === 'audio') ? master : null;
+}
+
+/* ------------------------------------------------------------ boot + resize */
+resize();
+resize();
+updateChrome();
+requestAnimationFrame(frame);
+
+window.addEventListener('resize', function(){ resize(); });
+window.addEventListener('orientationchange', function(){ setTimeout(resize, 120); });
+if (document.fonts && document.fonts.ready && document.fonts.ready.then){
+  document.fonts.ready.then(function(){ measureTitle(); measureText(); });
+}
+
+/* tab hidden mid-run: come back cleanly, at the bill if the run ran on */
+var hiddenAt = 0;
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden){
+    hiddenAt = Date.now();
+    return;
+  }
+  var gap = (Date.now() - hiddenAt) / 1000;
+  if (state === 'countin'){
+    startAt = null; schedN = 0; rings = []; nextRingN = 1;
+  } else if (state === 'perform' && gap > 1.2){
+    endRun(nowT());
+  }
+  if (audioMode === 'audio' && actx){
+    try {
+      if (actx.state === 'suspended' || actx.state === 'interrupted') actx.resume();
+    } catch (e) {}
+  }
+});
+
+})();
+</script>
+</body>
+</html>
