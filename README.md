@@ -48,9 +48,9 @@ Open http://localhost:4173 — or open `public/index.html` straight from disk (`
 - **Nothing is simulated.** Every number on screen is live game state; every sound is
   synthesized the moment you hear it.
 
-The shipped file passes 37 automated headless-browser checks — start flow, judgement
-windows, band milestones, miss economy, offline and `file://` operation, one-control rule
-(`scripts/app_test.mjs` in the [build log](https://github.com/Georgefifth/encore)).
+The shipped file passes 37 automated headless-browser checks covering start flow, judgement
+windows, band milestones, miss economy, offline and `file://` operation, and the one-control
+rule.
 
 ## Credits
 
